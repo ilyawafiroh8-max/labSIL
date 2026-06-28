@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tiket Antrian Digital - Chilya Lab</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body style="background: #e2e8f0;">
+    <main class="container">
+        <div class="card" id="ticket-content" style="max-width: 480px; margin: 40px auto; border-radius: 20px; border: 2px solid #cbd5e1;">
+            </div>
+        <div style="max-width: 480px; margin: 20px auto; display: flex; gap: 15px; padding: 0 20px;">
+            <button class="btn btn-secondary" style="flex: 1;" onclick="location.href='index.html'">Kembali Ke Beranda</button>
+            <button class="btn btn-success" style="flex: 1;" onclick="cetakTiketPDF()">🖨️ Cetak / Print</button>
+        </div>
+    </main>
+    <script src="js/app.js"></script>
+    <script>
+        window.onload = loadTiketPage;
+    </script>
+</body>
+</html>

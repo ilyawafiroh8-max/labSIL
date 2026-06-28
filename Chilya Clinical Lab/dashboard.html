@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Kontrol Admin - Chilya Lab</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="admin-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div style="font-size: 1.8rem;">🧬</div>
+                <h3 style="letter-spacing: 0.5px;">Chilya Lab Panel</h3>
+            </div>
+            <nav class="sidebar-menu">
+                <button class="btn-sidebar active" id="menu-dash" onclick="switchAdminSection('dash')">
+                    <i class="fas fa-chart-line"></i> Ringkasan Utama
+                </button>
+                <button class="btn-sidebar" id="menu-pasien" onclick="switchAdminSection('pasien')">
+                    <i class="fas fa-users"></i> Database Pasien
+                </button>
+                <button class="btn-sidebar" id="menu-harian" onclick="switchAdminSection('harian')">
+                    <i class="fas fa-clock"></i> Laporan Harian
+                </button>
+                <button class="btn-sidebar" id="menu-bulanan" onclick="switchAdminSection('bulanan')">
+                    <i class="fas fa-calendar-alt"></i> Laporan Bulanan
+                </button>
+                <button class="btn-sidebar" onclick="csvExportGlobal()" style="color: var(--success-color); margin-top: 10px;">
+                    <i class="fas fa-file-csv"></i> Unduh File Global
+                </button>
+                <button class="btn-sidebar" onclick="location.href='index.html'" style="margin-top: 40px; color: var(--danger-color);">
+                    <i class="fas fa-sign-out-alt"></i> Matikan Akses Log
+                </button>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div id="sec-dash" class="card admin-card">
+                <h2 style="color: var(--primary-color); margin-bottom: 20px;"><i class="fas fa-chart-pie"></i> Ringkasan Operational</h2>
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;">
+                    <div style="background: white; padding: 20px; border-radius: 12px; border-top: 4px solid var(--primary-color); box-shadow: 0 4px 6px rgba(0,0,0,0.02);">
+                        <div id="stat-hari-ini" style="font-size: 2.2rem; font-weight: 700; color: var(--primary-color);">0</div>
+                        <div style="color: #64748b; font-size: 0.85rem; margin-top: 5px;">Hari Ini</div>
+                    </div>
+                    <div style="background: white; padding: 20px; border-radius: 12px; border-top: 4px solid var(--secondary-color); box-shadow: 0 4px 6px rgba(0,0,0,0.02);">
+                        <div id="stat-bulan-ini" style="font-size: 2.2rem; font-weight: 700; color: var(--secondary-color);">0</div>
+                        <div style="color: #64748b; font-size: 0.85rem; margin-top: 5px;">Bulan Ini</div>
+                    </div>
+                    <div style="background: white; padding: 20px; border-radius: 12px; border-top: 4px solid #eab308; box-shadow: 0 4px 6px rgba(0,0,0,0.02);">
+                        <div id="stat-dok" style="font-size: 2.2rem; font-weight: 700; color: #eab308;">0</div>
+                        <div style="color: #64748b; font-size: 0.85rem; margin-top: 5px;">Sesi Dokter</div>
+                    </div>
+                    <div style="background: white; padding: 20px; border-radius: 12px; border-top: 4px solid var(--success-color); box-shadow: 0 4px 6px rgba(0,0,0,0.02);">
+                        <div id="stat-lab" style="font-size: 2.2rem; font-weight: 700; color: var(--success-color);">0</div>
+                        <div style="color: #64748b; font-size: 0.85rem; margin-top: 5px;">Uji Mandiri</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="sec-pasien" class="card admin-card hidden">
+                <h2 style="color: var(--primary-color); margin-bottom: 15px;">📋 Database Master Pasien</h2>
+                <input type="text" id="search-pasien" placeholder="🔎 Cari berdasarkan nama atau nomor NIK pasien..." oninput="searchPasienTable()" style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 15px;">
+                <div id="table-pasien-wrapper"></div>
+            </div>
+
+            <div id="sec-harian" class="card admin-card hidden">
+                <h2 style="color: var(--primary-color); margin-bottom: 15px;">📅 Laporan Kunjungan Harian</h2>
+                <div style="display: flex; gap: 15px; margin-bottom: 15px; align-items: center;">
+                    <input type="date" id="filter-date-input" onchange="renderRekapHarian()" style="padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1;">
+                    <button class="btn btn-primary" onclick="exportCSVHarian()"><i class="fas fa-file-download"></i> Ekspor CSV Harian</button>
+                </div>
+                <div id="rekap-harian-wrapper"></div>
+            </div>
+
+            <div id="sec-bulanan" class="card admin-card hidden">
+                <h2 style="color: var(--primary-color); margin-bottom: 15px;">📆 Laporan Kunjungan Bulanan</h2>
+                <div style="display: flex; gap: 15px; margin-bottom: 15px; align-items: center;">
+                    <input type="month" id="filter-month-input" onchange="renderRekapBulanan()" style="padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1;">
+                    <button class="btn" style="background: var(--secondary-color);" onclick="exportCSVBulanan()"><i class="fas fa-file-download"></i> Ekspor CSV Bulanan</button>
+                </div>
+                <div id="rekap-bulanan-wrapper"></div>
+            </div>
+        </main>
+    </div>
+
+<script type="module" src="js/app.js"></script>
+    <script>
+        window.onload = initDashboard;
+    </script>
+</body>
+</html>
